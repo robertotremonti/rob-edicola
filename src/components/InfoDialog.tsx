@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { useState, type RefObject } from 'react';
 import { Icon } from './icons/Icon.tsx';
 import { Modal } from './Modal.tsx';
 
@@ -15,7 +15,17 @@ export type InfoProps = {
 };
 
 /** Informazioni (ui.md §1): nome, versione, regione, sviluppatore, build e «Copia» per l'assistenza. */
-export function InfoDialog({ open, onClose, info }: { open: boolean; onClose: () => void; info: InfoProps }) {
+export function InfoDialog({
+  open,
+  onClose,
+  info,
+  returnFocus,
+}: {
+  open: boolean;
+  onClose: () => void;
+  info: InfoProps;
+  returnFocus: RefObject<HTMLElement | null>;
+}) {
   const [copied, setCopied] = useState(false);
 
   async function copy() {
@@ -29,7 +39,7 @@ export function InfoDialog({ open, onClose, info }: { open: boolean; onClose: ()
   }
 
   return (
-    <Modal open={open} onClose={onClose} title="Informazioni" labelledBy="info-title">
+    <Modal open={open} onClose={onClose} title="Informazioni" labelledBy="info-title" returnFocus={returnFocus}>
       <div className="about-head">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/app-icon.svg" alt="" />
@@ -57,7 +67,7 @@ export function InfoDialog({ open, onClose, info }: { open: boolean; onClose: ()
           <Icon name={copied ? 'check' : 'copy'} />
           {copied ? 'Copiato' : 'Copia'}
         </button>
-        <Link className="button" href="/guida">
+        <Link className="button" href="/guida" onClick={onClose}>
           <Icon name="guide" />
           Leggi la guida
         </Link>

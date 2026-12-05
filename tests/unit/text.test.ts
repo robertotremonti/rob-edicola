@@ -11,6 +11,10 @@ describe('htmlToText', () => {
     expect(htmlToText(null)).toBe('');
     expect(htmlToText('')).toBe('');
   });
+  it('un blocco script o style senza chiusura (testo tagliato) non finisce nell’anteprima', () => {
+    expect(htmlToText('<p>Prima</p><style>.a{color:red}.b{')).toBe('Prima');
+    expect(htmlToText('<p>Testo</p><SCRIPT type="x">var a = 1;')).toBe('Testo');
+  });
   it('codici non validi non rompono il testo', () => {
     expect(htmlToText('a &#99999999; b &unknown; c')).toBe('a b &unknown; c');
   });

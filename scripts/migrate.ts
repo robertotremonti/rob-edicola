@@ -3,11 +3,12 @@
 //
 //   npm run db:migrate
 //   npm run db:status
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { poolConfig } from '../src/lib/db-config.ts';
 import { appliedMigrations, loadMigrations, migrate } from '../src/lib/migrator.ts';
 
-const dir = new URL('../migrations/', import.meta.url).pathname;
+const dir = fileURLToPath(new URL('../migrations/', import.meta.url));
 const client = new pg.Client(poolConfig(process.env.DATABASE_URL, process.env.DATABASE_CA_CERT));
 
 try {

@@ -27,7 +27,7 @@ Italian version: [developer.it.md](developer.it.md). Both versions say the same 
 
 ## Local setup (Mac)
 
-1. Node 22.18 or later (`node -v`).
+1. Node 22, from 22.18 (`node -v`; `package.json` asks for `^22.18.0`).
 2. PostgreSQL 16 or later, for example with [Postgres.app](https://postgresapp.com) or `brew install postgresql@16`
    (`brew services start postgresql@16`).
 3. The databases, one per purpose (the scripts that delete data check the name suffix):

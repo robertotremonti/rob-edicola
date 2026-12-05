@@ -8,6 +8,8 @@ export function htmlToText(html: string | null | undefined): string {
   if (!html) return '';
   return html
     .replace(/<(script|style|template|noscript)[\s\S]*?<\/\1\s*>/gi, ' ')
+    // un blocco senza chiusura (testo tagliato a metà) si toglie fino alla fine
+    .replace(/<(script|style|template|noscript)\b[\s\S]*$/i, ' ')
     .replace(/<!--[\s\S]*?-->/g, ' ')
     .replace(/<[^>]*>/g, ' ')
     .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (entity, code: string) => {

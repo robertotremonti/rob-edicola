@@ -1,6 +1,7 @@
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';
 import { pageItems } from '@/components/Pagination.tsx';
 import { avatarColor, initials } from '@/lib/avatar.ts';
@@ -66,7 +67,14 @@ describe('loadMigrations', () => {
     writeFileSync(join(dir, '0003-Bad.sql'), '');
     expect(() => loadMigrations(dir)).toThrow('non valido');
   });
+  it('il checksum non dipende dai fine riga (CRLF)', () => {
+    const lf = mkdtempSync(join(tmpdir(), 'mig-'));
+    const crlf = mkdtempSync(join(tmpdir(), 'mig-'));
+    writeFileSync(join(lf, '0001_a.sql'), 'SELECT 1;\nSELECT 2;\n');
+    writeFileSync(join(crlf, '0001_a.sql'), 'SELECT 1;\r\nSELECT 2;\r\n');
+    expect(loadMigrations(crlf)[0].checksum).toBe(loadMigrations(lf)[0].checksum);
+  });
   it('le migrazioni del repo hanno nomi validi', () => {
-    expect(loadMigrations(new URL('../../migrations/', import.meta.url).pathname).length).toBeGreaterThan(0);
+    expect(loadMigrations(fileURLToPath(new URL('../../migrations/', import.meta.url))).length).toBeGreaterThan(0);
   });
 });

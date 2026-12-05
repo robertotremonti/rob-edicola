@@ -72,8 +72,9 @@ riporta la stessa modifica (senza segreti) in `.do/app.yaml`.
 
 ## Monitoraggio
 
-- **Salute**: `https://edicola.dev.omnidea.it/api/health` risponde `200` con versione, regione e commit se il database
-  risponde, `503` se no. App Platform lo controlla ogni 30 secondi.
+- **Salute**: `https://edicola.dev.omnidea.it/api/health` dice se l'app è viva: risponde sempre `200` con versione,
+  regione, commit e lo stato del database (`"database": "ok"` o `"unreachable"`, `"status": "ok"` o `"degraded"`).
+  App Platform lo controlla ogni 30 secondi; con il database in manutenzione l'app non viene riavviata a ripetizione.
 - **Avvisi**: deploy fallito e dominio non configurato (spec, `alerts`), via email all'account DigitalOcean.
 - **Log**: `doctl apps logs <id-app> web --type run` (servizio) e `doctl apps logs <id-app> migrate --type run` (job).
 
@@ -84,7 +85,7 @@ riporta la stessa modifica (senza segreti) in `.do/app.yaml`.
 | deploy fallito, «database user not found» | utente non creato nel cluster | passo 2 dell'installazione |
 | il job `migrate` fallisce con «permission denied for schema public» | proprietà dello schema | passo 3 dell'installazione |
 | il job `migrate` dice che una migrazione «è cambiata» | un file di `migrations/` già applicato è stato modificato | ripristinare il file e aggiungere una migrazione nuova |
-| `/api/health` risponde 503 | database non raggiungibile | stato del cluster, *trusted sources*, log del servizio |
+| `/api/health` dice `"database": "unreachable"` | database non raggiungibile | stato del cluster, *trusted sources*, log del servizio |
 | il menu laterale dice «Non riesco a leggere i feed» | come sopra | come sopra |
 | errore sugli indirizzi dei feed | `APP_ENCRYPTION_KEY` mancante o diversa | rimettere la chiave conservata |
 

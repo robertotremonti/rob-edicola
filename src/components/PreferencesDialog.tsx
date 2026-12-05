@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore, type RefObject } from 'react';
 import { MOTION_COOKIE, THEME_COOKIE, type Motion, type Theme } from '@/lib/preferences.ts';
 import { Icon } from './icons/Icon.tsx';
 import { Modal } from './Modal.tsx';
@@ -45,7 +45,9 @@ export function PreferencesDialog({
   onClose,
   initialTheme,
   initialMotion,
+  returnFocus,
 }: {
+  returnFocus: RefObject<HTMLElement | null>;
   open: boolean;
   onClose: () => void;
   initialTheme: Theme;
@@ -80,7 +82,7 @@ export function PreferencesDialog({
   }
 
   return (
-    <Modal open={open} onClose={onClose} title="Impostazioni" labelledBy="preferences-title">
+    <Modal open={open} onClose={onClose} title="Impostazioni" labelledBy="preferences-title" returnFocus={returnFocus}>
       <div className="setting-row is-stacked">
         <div>
           <div className="setting-label" id="theme-label">

@@ -1,4 +1,5 @@
 // Esecuzione comune degli script che ricaricano i dati (ambiente di test e demo).
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { SecretBox } from '../src/lib/crypto.ts';
 import { poolConfig } from '../src/lib/db-config.ts';
@@ -11,7 +12,7 @@ export async function runSeed(label: string, data: SeedData, suffixes: string[])
     await client.connect();
     const name = await guardDatabase(client, suffixes);
     const box = SecretBox.fromEnv();
-    await migrate(client, new URL('../migrations/', import.meta.url).pathname, console.log);
+    await migrate(client, fileURLToPath(new URL('../migrations/', import.meta.url)), console.log);
     await reseed(client, data, box);
     const { rows } = await client.query<{ folders: number; feeds: number; articles: number }>(
       `SELECT (SELECT count(*)::int FROM folder) AS folders, (SELECT count(*)::int FROM feed) AS feeds,

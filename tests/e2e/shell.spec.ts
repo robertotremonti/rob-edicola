@@ -121,6 +121,33 @@ test.describe('menu del profilo e preferenze', () => {
     await expect(avatar).toBeFocused();
   });
 
+  test('chiudendo una modale aperta dal menu il fuoco torna all’avatar', async ({ page }) => {
+    await page.goto('/');
+    const avatar = page.getByRole('button', { name: /Menu del profilo/ });
+    await avatar.focus();
+    await page.keyboard.press('Enter');
+    await page.keyboard.press('Enter'); // Impostazioni
+    await expect(page.getByRole('dialog', { name: 'Impostazioni' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('dialog', { name: 'Impostazioni' })).toBeHidden();
+    await expect(avatar).toBeFocused();
+    await avatar.click();
+    await page.getByRole('menuitem', { name: 'Informazioni' }).click();
+    await page.getByRole('dialog', { name: 'Informazioni' }).getByRole('button', { name: 'Chiudi' }).click();
+    await expect(avatar).toBeFocused();
+  });
+
+  test('«Leggi la guida» chiude la modale Informazioni', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: /Menu del profilo/ }).click();
+    await page.getByRole('menuitem', { name: 'Informazioni' }).click();
+    await page.getByRole('link', { name: 'Leggi la guida' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Guida di rob-edicola' })).toBeVisible();
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await page.getByRole('link', { name: 'Guida per l’amministratore' }).click();
+    await expect(page).toHaveURL(/guida\/amministrazione/);
+  });
+
   test('Informazioni: versione, regione, build e Copia', async ({ page, context }) => {
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);
     await page.goto('/');

@@ -25,7 +25,8 @@ export function loadMigrations(dir: string): Migration[] {
     if (seen.has(version)) throw new Error(`Versione di migrazione ripetuta: ${version}.`);
     seen.add(version);
     const sql = readFileSync(join(dir, file), 'utf8');
-    return { version, name, sql, checksum: createHash('sha256').update(sql).digest('hex') };
+    // il checksum non dipende dai fine riga (checkout con CRLF su Windows)
+    return { version, name, sql, checksum: createHash('sha256').update(sql.replace(/\r\n/g, '\n')).digest('hex') };
   });
 }
 

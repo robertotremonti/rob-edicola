@@ -1,7 +1,7 @@
 # rob-edicola: analisi
 
 Stato: analisi e scheletro **approvati dall'utente il 2026-12-05** (VADEMECUM §3.1).
-Ultimo aggiornamento: 2026-12-05.
+Ultimo aggiornamento: 2026-12-05 (scheletro dell'app: nomi nel database, §6).
 
 ## 1. Obiettivo
 Sostituire Reeder (iOS e macOS), passato ad abbonamento; la versione precedente ha bug e non è più supportata.
@@ -63,6 +63,19 @@ tiene lo stato letto/non letto e il numero dei non letti nel badge.
   verso quei siti è bloccata (backlog, verifica sul Mac o all'import).
 
 ## 6. Scheletro della struttura (§3.1, §3.3)
+
+### Nel database
+Tabelle e colonne hanno nomi in inglese; le migrazioni sono in `migrations/` (una per funzionalità, VADEMECUM §3.4).
+Create con lo scheletro (`0001`): `folder`, `feed`, `article`. Le altre arrivano con la loro funzionalità.
+Corrispondenze: cartella `folder` (nome `name`, posizione `position`); feed `feed` (`folder_id`, titolo `title`,
+url_feed cifrato `feed_url_enc`, `feed_url_hash`, `site_url`, notifica `notify`, `etag`, `last_modified`,
+ultimo_controllo `last_checked_at`, prossimo_controllo `next_check_at`, stato `status` = active / error / suspended,
+errori_consecutivi `consecutive_errors`, `last_error`, `position`); notizia `article` (`feed_id`, fonte `source_name`,
+`guid`, `url`, `title`, autore `author`, riassunto_html `summary_html`, immagine_url `image_url`, pubblicato_il
+`published_at`, arrivato_il `arrived_at`, contenuto_html `content_html`, stato_estrazione `extraction_status` =
+pending / done / failed / unavailable, letto_il `read_at`, stella_il `starred_at`).
+In più rispetto allo scheletro: `feed.position` per l'ordine dei feed nella cartella; il nome di una cartella è unico
+(senza distinguere maiuscole e spazi ai lati).
 
 ### Oggetti
 - **folder** (cartella): id, nome, posizione.

@@ -27,7 +27,7 @@ Versione inglese: [developer.en.md](developer.en.md). Le due versioni dicono la 
 
 ## Setup locale (Mac)
 
-1. Node 22.18 o successivo (`node -v`).
+1. Node 22, dalla 22.18 (`node -v`; `package.json` chiede `^22.18.0`).
 2. PostgreSQL 16 o successivo, per esempio con [Postgres.app](https://postgresapp.com) o `brew install postgresql@16`
    (`brew services start postgresql@16`).
 3. I database, uno per uso (gli script che cancellano i dati controllano il suffisso del nome):

@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import pg from 'pg';
 import { poolConfig } from '@/lib/db-config.ts';
 
@@ -9,7 +10,7 @@ export const TEST_URL = process.env.TEST_DATABASE_URL;
 export const hasDb = Boolean(TEST_URL);
 if (!hasDb) console.warn('[integrazione] TEST_DATABASE_URL non impostata: test di integrazione saltati.');
 
-export const MIGRATIONS = new URL('../../migrations/', import.meta.url).pathname;
+export const MIGRATIONS = fileURLToPath(new URL('../../migrations/', import.meta.url));
 
 export async function freshClient(): Promise<pg.Client> {
   const client = new pg.Client(poolConfig(TEST_URL));

@@ -1,5 +1,9 @@
 import { randomBytes } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
+
+// E2E_DATABASE_URL anche dal .env, come per Vitest e Next (le variabili già impostate vincono)
+if (existsSync('.env')) process.loadEnvFile('.env');
 
 /**
  * Test end-to-end: avviano l'app (build di produzione) sul database dell'ambiente di test, ricaricato prima di

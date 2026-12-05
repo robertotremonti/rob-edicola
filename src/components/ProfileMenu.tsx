@@ -120,8 +120,8 @@ export function ProfileMenu({
           </button>
         </div>
       )}
-      <PreferencesDialog open={dialog === 'prefs'} onClose={() => setDialog(null)} initialTheme={theme} initialMotion={motion} />
-      <InfoDialog open={dialog === 'info'} onClose={() => setDialog(null)} info={info} />
+      <PreferencesDialog open={dialog === 'prefs'} onClose={() => setDialog(null)} initialTheme={theme} initialMotion={motion} returnFocus={button} />
+      <InfoDialog open={dialog === 'info'} onClose={() => setDialog(null)} info={info} returnFocus={button} />
     </div>
   );
 }

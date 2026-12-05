@@ -93,17 +93,17 @@ Versione inglese: [developer.en.md](developer.en.md). Le due versioni dicono la 
 - Token in `src/app/styles/tokens.css`, scritti una volta con `light-dark()`: il tema lo sceglie `color-scheme` da
   `data-theme` su `<html>`, che il server imposta dal cookie prima che la pagina si disegni (niente lampi).
   «Riduci le animazioni» porta a zero i token del movimento.
-- Colore del marchio (proposta da confermare): ruggine `#C2410C` nel tema chiaro (testo bianco 5,2:1, linea sulla barra
-  3,3:1), `#F0743A` nel tema scuro con il testo scuro sopra (6,1:1; come link su `#1F2023` 5,6:1).
+- Colore del marchio (scelto dall'utente, analisi requisito 12): `#C2410C` nel tema chiaro (testo bianco sopra 5,2:1,
+  come link sul bianco 5,2:1), `#FF8A3D` nel tema scuro con il testo scuro sopra (7,6:1; come link su `#1F2023` 7,0:1);
+  riga sotto la barra `#F76707` (5,6:1 sulla barra).
 - Font Arimo (testi) e Archivo stretto a 72%, peso 750 (titoli e numeri), ospitati in WOFF2 con i soli caratteri
   latini, generati dai font del vademecum con `pyftsubset` (Archivo prima ridotto all'istanza `wdth=72 wght=750` con
   `fonttools varLib.instancer`). Licenze OFL accanto ai file.
 - Icone: solo quelle usate, copiate dal vademecum con `npm run icons:copy` in
   `src/components/icons/icons.generated.ts` (licenza commerciale Omnidea: mai il set intero nel repo). Per aggiungerne
   una si aggiunge il nome in `scripts/copy-icons.mjs` e si rilancia.
-- Icone dell'app in `public/`, generate con `node scripts/make-icons.mjs edicola <cartella>` (anche `--webapp`) del
-  vademecum, dopo aver aggiunto la voce `edicola` in `brand/apps.json` (da fare nel repo del vademecum quando il colore
-  è confermato).
+- Icone dell'app in `public/icons/` (vedi il suo `README.md`), generate con lo script del vademecum dalla voce `edicola`
+  di `brand/apps.json`: mai ridisegnate a mano.
 
 ## Deploy
 

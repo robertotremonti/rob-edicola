@@ -44,7 +44,9 @@ Node 22 (≥ 22.18) e PostgreSQL ≥ 16; `.env` da `.env.example` (database e ch
 ## Decisioni (2026-12-05, con l'utente)
 - Server e webapp nostri, non FreshRSS/Miniflux.
 - Next.js + PostgreSQL gestito su DigitalOcean App Platform; dominio di sviluppo `edicola.dev.omnidea.it`.
-- Interfaccia secondo `ui.md`, temi chiaro e scuro.
+- Interfaccia secondo `ui.md`, temi chiaro e scuro; layout del prototipo approvato (link in `docs/analysis.md`, requisito 11).
+- Colore arancio dei feed RSS (riga `#F76707`, marchio `#C2410C` chiaro / `#FF8A3D` scuro) e icona `newspaper`: file in
+  `public/icons/`, generati dallo script del vademecum, mai ridisegnati a mano.
 - Salvataggio dell'articolo completo, immagini non archiviate.
 - Conservazione: lette 30 giorni, non lette 90, con la stella per sempre (anche se si cancella il feed).
 - Lettura offline delle non lette, senza immagini.
@@ -52,5 +54,5 @@ Node 22 (≥ 22.18) e PostgreSQL ≥ 16; `.env` da `.env.example` (database e ch
 - Notifiche push per i feed scelti più riepilogo a orari fissi; aggiornano il badge.
 
 ## Decisioni prese nello sviluppo (da confermare con l'utente)
-- 2026-12-05, scheletro: interfaccia in italiano (prodotto per un solo utente in Italia, VADEMECUM §6); colore del
-  marchio ruggine `#C2410C` / `#F0743A` e glifo `newspaper` come proposta; nel codice e nel database nomi in inglese.
+- 2026-12-05, scheletro: interfaccia in italiano (prodotto per un solo utente in Italia, VADEMECUM §6); nel codice e
+  nel database nomi in inglese.

@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { loadSidebar, type Sidebar as SidebarData } from '@/lib/reader.ts';
 import { SidebarNav } from './SidebarNav.tsx';
 
@@ -14,9 +13,9 @@ export async function Sidebar({ footer }: { footer: string }) {
     <aside id="sidebar" className="sidebar" aria-label="Menu">
       <div className="sidebar-scroll">
         {data ? (
-          <Suspense>
-            <SidebarNav data={data} />
-          </Suspense>
+          // senza <Suspense>: le pagine sono tutte dinamiche (cookie del tema) e il menu deve esserci già all'apertura,
+          // non comparire dopo (React 19 ritarda la comparsa dei blocchi sospesi)
+          <SidebarNav data={data} />
         ) : (
           <p className="inline-error" role="alert">
             Non riesco a leggere i feed in questo momento. Ricarica la pagina tra poco.

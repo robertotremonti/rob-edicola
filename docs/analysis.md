@@ -42,8 +42,14 @@ tiene lo stato letto/non letto e il numero dei non letti nel badge.
 10. **Import OPML** (lista di partenza: export di Feedly, 20 feed in 4 cartelle: News 6, Personal 9, Torrent 2,
     Work 3) ed **export OPML**.
 11. **Interfaccia secondo `ui.md`**, temi chiaro e scuro, riferimento apps.omnidea.it/ui/. Nome e grafica originali.
-    Proposta di layout: su Mac tre colonne (cartelle e feed, elenco notizie, articolo); su iPhone navigazione a pila
-    (cartelle → elenco → articolo). Guida raggiungibile dal menu e dalla pagina di accesso (§7).
+    Layout: su Mac tre colonne (cartelle e feed, elenco notizie, articolo); su iPhone navigazione a pila
+    (elenco con le cartelle in alto → articolo), con le azioni principali in fondo allo schermo. Guida raggiungibile
+    dal menu e dalla pagina di accesso (§7). Prototipo approvato dall'utente il 2026-12-05:
+    https://claude.ai/artifact/5fRwAsE3sV5W1AdZdDEhbD (web su Mac, iPhone elenco e articolo, icona).
+12. **Colore e icona** (scelti dall'utente il 2026-12-05): arancio dei feed RSS. Riga sotto la barra `#F76707`; marchio
+    nel tema chiaro `#C2410C` con testo bianco (pulsanti, badge dei non letti, selezione, link); nel tema scuro
+    `#FF8A3D` con testo scuro. Icona: glifo `newspaper` bianco sul gradiente `#FFA94D` → `#F76707` → `#C2410C`, voce
+    `edicola` di `brand/apps.json` nel vademecum; i file generati sono in `public/icons/`.
 
 ## 4. Volumi stimati
 - 20 feed, alcuni molto attivi (ANSA, Il Sole 24 Ore, Il Gazzettino): stima 150-400 notizie al giorno.

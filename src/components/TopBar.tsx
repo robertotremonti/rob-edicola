@@ -46,7 +46,7 @@ export function TopBar(props: { shortName: string; ownerName: string; info: Info
         </button>
         <Link href="/" className="app-brand">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/app-icon.svg" alt="" />
+          <img src="/icons/edicola-app-icon.svg" alt="" />
           <span className="display">{props.shortName}</span>
         </Link>
         <div className="topbar-spacer" />

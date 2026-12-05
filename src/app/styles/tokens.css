@@ -6,13 +6,14 @@
 :root {
   color-scheme: light dark;
 
-  /* marchio (proposta da confermare con l'utente, docs/backlog.md): ruggine, testo bianco sopra nel tema chiaro,
-     versione chiara con testo scuro sopra nel tema scuro; contrasti calcolati in docs/guides/developer.it.md */
-  --brand: light-dark(#c2410c, #f0743a);
-  --brand-hover: light-dark(#9a3412, #f4844c);
+  /* marchio arancio dei feed RSS (scelto dall'utente il 2026-12-05, docs/analysis.md requisito 12): testo bianco
+     sopra nel tema chiaro, testo scuro sopra nel tema scuro; contrasti in docs/guides/developer.it.md */
+  --brand: light-dark(#c2410c, #ff8a3d);
+  --brand-hover: light-dark(#9a3412, #ffa15e);
   --on-brand: light-dark(#ffffff, #18181b);
   --brand-tint: light-dark(#fde9de, #3b2820);
-  --brand-line: light-dark(#c2410c, #f0743a);
+  /* riga da 4 px sotto la barra nera, uguale nei due temi */
+  --brand-line: #f76707;
 
   /* selezionato: un token suo, in tinta con il marchio (ui.md §2) */
   --selected-bg: light-dark(#fbe3d6, #43291d);

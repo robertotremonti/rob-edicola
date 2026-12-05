@@ -92,17 +92,17 @@ Italian version: [developer.it.md](developer.it.md). Both versions say the same 
 - Tokens in `src/app/styles/tokens.css`, written once with `light-dark()`: the theme is chosen by `color-scheme` from
   `data-theme` on `<html>`, which the server sets from the cookie before the page is painted (no flashes).
   "Reduce motion" sets the motion tokens to zero.
-- Brand color (proposal, to be confirmed): rust `#C2410C` in the light theme (white text 5.2:1, line on the bar 3.3:1),
-  `#F0743A` in the dark theme with dark text on top (6.1:1; as a link on `#1F2023` 5.6:1).
+- Brand color (chosen by the user, analysis requirement 12): `#C2410C` in the light theme (white text on top 5.2:1, as a
+  link on white 5.2:1), `#FF8A3D` in the dark theme with dark text on top (7.6:1; as a link on `#1F2023` 7.0:1); line
+  under the bar `#F76707` (5.6:1 on the bar).
 - Fonts Arimo (text) and Archivo condensed to 72%, weight 750 (titles and numbers), self-hosted as Latin-only WOFF2,
   generated from the vademecum fonts with `pyftsubset` (Archivo first reduced to the `wdth=72 wght=750` instance with
   `fonttools varLib.instancer`). OFL licenses next to the files.
 - Icons: only those in use, copied from the vademecum with `npm run icons:copy` into
   `src/components/icons/icons.generated.ts` (Omnidea commercial license: never the full set in the repo). To add one,
   add its name in `scripts/copy-icons.mjs` and run it again.
-- App icons in `public/`, generated with the vademecum's `node scripts/make-icons.mjs edicola <folder>` (also
-  `--webapp`), after adding the `edicola` entry to `brand/apps.json` (to be done in the vademecum repo once the color is
-  confirmed).
+- App icons in `public/icons/` (see its `README.md`), generated with the vademecum script from the `edicola` entry of
+  `brand/apps.json`: never redrawn by hand.
 
 ## Deploy
 

@@ -18,9 +18,10 @@ const nextConfig: NextConfig = {
     return [
       { source: '/:path*', headers: security },
       {
-        source: '/:file(manifest.webmanifest|favicon.svg|favicon.png|apple-touch-icon.png|icon-192.png|icon-512.png|icon-maskable-512.png)',
+        source: '/manifest.webmanifest',
         headers: [{ key: 'Cache-Control', value: 'no-cache' }],
       },
+      { source: '/icons/:file*', headers: [{ key: 'Cache-Control', value: 'no-cache' }] },
     ];
   },
 };

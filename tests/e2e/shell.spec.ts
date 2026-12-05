@@ -202,6 +202,10 @@ test.describe('server', () => {
     expect(manifest.headers()['cache-control']).toBe('no-cache');
     expect(await manifest.json()).toMatchObject({ short_name: 'Edicola', display: 'standalone' });
     const home = await request.get('/');
+    // il menu laterale è nell'HTML del server (il ritardo di React 19 sui blocchi sospesi si vede solo a schermo)
+    const html = await home.text();
+    expect(html).toContain('aria-label="Tutte le notizie, ');
+    expect(html).toContain('Feed fuori cartella');
     expect(home.headers()['x-powered-by']).toBeUndefined();
     expect(home.headers()['referrer-policy']).toBe('no-referrer');
   });

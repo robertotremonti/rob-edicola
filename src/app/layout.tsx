@@ -33,10 +33,10 @@ export const metadata: Metadata = {
   applicationName: 'rob-edicola',
   icons: {
     icon: [
-      { url: '/favicon.svg', type: 'image/svg+xml' },
-      { url: '/favicon.png', type: 'image/png', sizes: '64x64' },
+      { url: '/icons/edicola-app-icon.svg', type: 'image/svg+xml' },
+      { url: '/icons/edicola-app-icon-64.png', type: 'image/png', sizes: '64x64' },
     ],
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
+    apple: [{ url: '/icons/apple-touch-icon.png', sizes: '180x180' }],
   },
   appleWebApp: { capable: true, title: 'Edicola', statusBarStyle: 'default' },
   other: { 'mobile-web-app-capable': 'yes' },

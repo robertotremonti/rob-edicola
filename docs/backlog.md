@@ -2,9 +2,8 @@
 
 ## Passi per l'utente
 - [ ] Rivedere e unire prima la PR dell'analisi, poi quella dello scheletro (dopo la verifica sul Mac, VADEMECUM §10.14).
-- [ ] Confermare o cambiare le proposte dello scheletro: colore del marchio ruggine (`#C2410C`, scuro `#F0743A`) e
-      icona `newspaper`; interfaccia in italiano; nome nella barra «rob-edicola». Confermati, aggiungere la voce
-      `edicola` in `brand/apps.json` del vademecum (repo `omnidea/omnidea-development-vademecum`).
+- [ ] Confermare o cambiare le proposte dello scheletro: interfaccia in italiano; nome nella barra «rob-edicola»
+      (sulla Home «Edicola»).
 - [ ] Chiedere all'admin l'app `rob-edicola` su DigitalOcean App Platform collegata a questo repo, il database
       PostgreSQL gestito `rob-edicola` e il dominio `edicola.dev.omnidea.it` (VADEMECUM §2): passi esatti in
       `docs/guides/admin.it.md` («Installazione»), spec in `.do/app.yaml`, segreto `APP_ENCRYPTION_KEY` da generare e
@@ -35,7 +34,8 @@
   VADEMECUM §7): con l'accesso → passo 2.
 - Controllo delle versioni nuove all'avvio, al rientro e ogni 15 minuti (ui.md §1, «cache e versioni nuove»): con la
   webapp installabile → passo 8.
-- Lettore della notizia, letto/non letto, sanificazione dell'HTML da mostrare: passo 5 (ora l'elenco mostra solo testo).
+- Lettore della notizia (terza colonna su Mac, pila elenco → articolo su iPhone con le azioni in fondo, come il
+  prototipo approvato), letto/non letto, sanificazione dell'HTML da mostrare: passo 5 (ora l'elenco mostra solo testo).
 - Script delle schermate dimostrative (VADEMECUM §7): quando l'interfaccia avrà le funzioni principali.
 - Uscita animata più rapida di menu e modali (ui.md §8): ora si chiudono senza animazione.
 

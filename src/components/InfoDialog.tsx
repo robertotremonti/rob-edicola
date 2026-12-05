@@ -42,7 +42,7 @@ export function InfoDialog({
     <Modal open={open} onClose={onClose} title="Informazioni" labelledBy="info-title" returnFocus={returnFocus}>
       <div className="about-head">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/app-icon.svg" alt="" />
+        <img src="/icons/edicola-app-icon.svg" alt="" />
         <p className="about-name display">{info.name}</p>
       </div>
       <dl className="about-data">

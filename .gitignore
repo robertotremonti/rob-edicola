@@ -1,0 +1,23 @@
+# dipendenze e build
+/node_modules
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# test
+/coverage
+/test-results/
+/playwright-report/
+/shots/
+
+# segreti e file locali (VADEMECUM §4): mai nel repo
+.env
+.env.*
+!.env.example
+*.opml
+
+# sistema
+.DS_Store
+*.log

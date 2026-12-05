@@ -1,0 +1,98 @@
+# Spec di DigitalOcean App Platform per rob-edicola (VADEMECUM §2). Nel repo senza segreti.
+#
+# - Serve per CREARE l'app (doctl apps create --spec .do/app.yaml). Per modificarla si parte dalla spec live
+#   (doctl apps spec get), che contiene i segreti cifrati (EV[…]); questa non li ha e li cancellerebbe.
+# - Prima del primo deploy l'admin crea database e utente nel cluster e dà all'utente la proprietà dello schema
+#   public: passi esatti in docs/guides/admin.it.md («Installazione»).
+# - APP_ENCRYPTION_KEY è un segreto: qui c'è solo il nome, il valore si imposta cifrato dal pannello.
+name: rob-edicola
+region: fra
+
+alerts:
+  - rule: DEPLOYMENT_FAILED
+  - rule: DOMAIN_FAILED
+
+domains:
+  - domain: edicola.dev.omnidea.it
+    type: PRIMARY
+    zone: dev.omnidea.it
+
+ingress:
+  rules:
+    - component:
+        name: web
+      match:
+        path:
+          prefix: /
+
+services:
+  - name: web
+    github:
+      repo: robertotremonti/rob-edicola
+      branch: main
+      deploy_on_push: true
+    environment_slug: node-js
+    build_command: npm run build
+    run_command: npm start
+    http_port: 3000
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    health_check:
+      http_path: /api/health
+      initial_delay_seconds: 10
+      period_seconds: 30
+      timeout_seconds: 5
+      failure_threshold: 3
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        value: ${db.DATABASE_URL}
+      - key: DATABASE_CA_CERT
+        scope: RUN_TIME
+        value: ${db.CA_CERT}
+      - key: APP_ENCRYPTION_KEY
+        scope: RUN_TIME
+        type: SECRET
+      - key: APP_REGION
+        scope: RUN_AND_BUILD_TIME
+        value: EU · Francoforte
+      - key: APP_TIMEZONE
+        scope: RUN_TIME
+        value: Europe/Rome
+      - key: COMMIT_HASH
+        scope: RUN_TIME
+        value: ${_self.COMMIT_HASH}
+      - key: DEMO_MODE
+        scope: RUN_TIME
+        value: '0'
+
+jobs:
+  # Migrazioni del database prima di ogni deploy: se falliscono, il deploy si ferma e resta la versione di prima.
+  - name: migrate
+    kind: PRE_DEPLOY
+    github:
+      repo: robertotremonti/rob-edicola
+      branch: main
+      deploy_on_push: true
+    environment_slug: node-js
+    # niente build di Next per il job: servono solo le dipendenze e gli script
+    build_command: echo "Nessuna build per il job delle migrazioni"
+    run_command: npm run db:migrate
+    instance_count: 1
+    instance_size_slug: apps-s-1vcpu-0.5gb
+    envs:
+      - key: DATABASE_URL
+        scope: RUN_TIME
+        value: ${db.DATABASE_URL}
+      - key: DATABASE_CA_CERT
+        scope: RUN_TIME
+        value: ${db.CA_CERT}
+
+databases:
+  # il componente non può chiamarsi come il servizio (VADEMECUM §2): «db»; i nomi che contano sono quelli del cluster
+  - name: db
+    engine: PG
+    production: true
+    cluster_name: rob-edicola
+    db_name: rob-edicola
+    db_user: rob-edicola

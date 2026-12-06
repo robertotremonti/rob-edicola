@@ -1,0 +1,9 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/health/route": "/api/health",
+  "/guida/[guide]/page": "/guida/[guide]",
+  "/guida/page": "/guida",
+  "/manifest.webmanifest/route": "/manifest.webmanifest",
+  "/page": "/"
+}

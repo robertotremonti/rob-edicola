@@ -1,0 +1,3 @@
+module.exports=[3363,a=>{"use strict";var b=a.i(7997),c=a.i(95936);a.s(["default",0,function(){return(0,b.jsxs)("div",{className:"card empty-state",children:[(0,b.jsx)("p",{className:"error-code",children:"Errore 404"}),(0,b.jsx)("h1",{className:"empty-title display",children:"Pagina non trovata"}),(0,b.jsx)("p",{className:"empty-text",children:"La pagina non esiste più o l’indirizzo è sbagliato. Una cartella o un feed cancellati non si aprono più."}),(0,b.jsx)("div",{className:"empty-actions",children:(0,b.jsx)(c.default,{className:"button button-primary",href:"/",children:"Torna alle notizie"})})]})}])},17537,function(a){a.n(a.i(3363))}];
+
+//# sourceMappingURL=src_app_not-found_tsx_1863-sqmkh7ny._.js.map

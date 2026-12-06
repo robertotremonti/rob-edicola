@@ -1,0 +1,3 @@
+module.exports=[37006,a=>{"use strict";var b=a.i(87924);a.s(["default",0,function({error:a,reset:c}){return(0,b.jsx)("html",{lang:"it",children:(0,b.jsxs)("body",{style:{fontFamily:"system-ui, sans-serif",padding:32,background:"#f4f4f6",color:"#1c1c1e"},children:[(0,b.jsxs)("p",{style:{color:"#5a5a63"},children:["Errore 500",a.digest?` \xb7 riferimento ${a.digest}`:""]}),(0,b.jsx)("h1",{children:"Qualcosa non ha funzionato"}),(0,b.jsx)("p",{children:"Riprova tra qualche istante. Se il problema resta, comunica il riferimento qui sopra."}),(0,b.jsx)("button",{type:"button",onClick:c,style:{height:38,padding:"0 16px",fontWeight:600},children:"Riprova"})]})})}])}];
+
+//# sourceMappingURL=src_app_global-error_tsx_0w4-lfw52j65b._.js.map

@@ -1,0 +1,12 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/src/app/guida/[guide]/page": [
+      "static/media/Arimo_Variable_latin-s.p.16jbn3zrly57g.woff2",
+      "static/media/Arimo_Italic_Variable_latin-s.p.2swwr6rd4az-6.woff2",
+      "static/media/Archivo_Condensed750_latin-s.p.2w031hfse9v_4.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

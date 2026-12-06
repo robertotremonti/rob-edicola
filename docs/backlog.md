@@ -15,9 +15,14 @@
 - [ ] 5. Lettura: elenchi, viewer, letto/non letto, conteggi.
 - [ ] 6. Articolo completo in modalità lettura.
 - [ ] 7. Stella e pulizia giornaliera.
-- [ ] 8. PWA installabile e lettura offline.
-- [ ] 9. Notifiche push e badge.
-- [ ] 10. Export OPML.
+- [ ] 8. Notizie nascoste e regole (req. 13 di `docs/analysis.md`, da approvare).
+- [ ] 9. PWA installabile e lettura offline.
+- [ ] 10. Notifiche push e badge.
+- [ ] 11. Export OPML.
+
+## Analisi da approvare
+- [ ] Requisito 13, notizie nascoste e regole (2026-12-06): requisito, oggetti, relazioni, flussi 12-16 e posizione
+      nell'ordine di sviluppo in `docs/analysis.md`.
 
 ## Non fatto in cloud
 - Verifica che i 18 feed pubblici dell'OPML rispondano (e quali restano solo `http`): dalla sessione cloud dell'analisi

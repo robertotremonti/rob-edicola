@@ -1,0 +1,9 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 0, "column": 38}, "map": {"version":3,"sources":["../../../../src/app/not-found.tsx"],"sourcesContent":["import Link from 'next/link';\n\nexport default function NotFound() {\n  return (\n    <div className=\"card empty-state\">\n      <p className=\"error-code\">Errore 404</p>\n      <h1 className=\"empty-title display\">Pagina non trovata</h1>\n      <p className=\"empty-text\">La pagina non esiste più o l’indirizzo è sbagliato. Una cartella o un feed cancellati non si aprono più.</p>\n      <div className=\"empty-actions\">\n        <Link className=\"button button-primary\" href=\"/\">\n          Torna alle notizie\n        </Link>\n      </div>\n    </div>\n  );\n}\n"],"names":["NotFound","className","href"],"mappings":"gBAAA,EAAA,EAAA,CAAA,CAAA,wBAEe,SAASA,EACtB,MACE,CAAA,EAAA,EAAA,IAAA,EAAC,MAAA,CAAIC,UAAU,6BACb,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEA,UAAU,sBAAa,eAC1B,CAAA,EAAA,EAAA,GAAA,EAAC,KAAA,CAAGA,UAAU,+BAAsB,uBACpC,CAAA,EAAA,EAAA,GAAA,EAAC,IAAA,CAAEA,UAAU,sBAAa,6GAC1B,CAAA,EAAA,EAAA,GAAA,EAAC,MAAA,CAAIA,UAAU,yBACb,CAAA,EAAA,EAAA,GAAA,EAAC,EAAA,OAAI,CAAA,CAACA,UAAU,wBAAwBC,KAAK,aAAI,2BAMzD"}},
+    {"offset": {"line": 0, "column": 612}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}},
+    {"offset": {"line": 0, "column": 619}, "map": {"version":3,"sources":[],"names":[],"mappings":""}},
+    {"offset": {"line": 0, "column": 646}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
+}

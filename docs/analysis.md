@@ -1,8 +1,8 @@
 # rob-edicola: analisi
 
 Stato: analisi e scheletro **approvati dall'utente il 2026-12-05** (VADEMECUM §3.1).
-Ultimo aggiornamento: 2026-12-06: requisito 13 (notizie nascoste e regole), **proposta da approvare**; le parti nuove
-sono segnate «(req. 13)».
+Ultimo aggiornamento: 2026-12-06: requisito 13 (notizie nascoste e regole), **approvato dall'utente il 2026-12-06**;
+le parti nuove sono segnate «(req. 13)».
 
 ## 1. Obiettivo
 Sostituire Reeder (iOS e macOS), passato ad abbonamento; la versione precedente ha bug e non è più supportata.
@@ -52,15 +52,17 @@ tiene lo stato letto/non letto e il numero dei non letti nel badge.
     `#FF8A3D` con testo scuro. Icona: glifo `newspaper` bianco sul gradiente `#FFA94D` → `#F76707` → `#C2410C`, voce
     `edicola` di `brand/apps.json` nel vademecum; i file generati sono in `public/icons/`.
 
-13. **Notizie nascoste e regole** (chiesto dall'utente il 2026-12-06; analisi con l'utente lo stesso giorno, da
-    approvare). Su ogni notizia un tasto **Nascondi**: la notizia sparisce subito da elenchi, contatori, badge e
+13. **Notizie nascoste e regole** (chiesto dall'utente il 2026-12-06; analisi con l'utente lo stesso giorno,
+    approvato il 2026-12-06). Su ogni notizia un tasto **Nascondi**: la notizia sparisce subito da elenchi, contatori, badge e
     notifiche, con *Annulla* nel toast. Sotto compare la **proposta di una regola**, facoltativa (*Non ora*), così
     l'app impara i gusti in modo leggibile, senza AI:
     - **criteri**, uno per regola: parole nel titolo; parole nel titolo o nel testo (riassunto del feed); categoria
       della notizia indicata dal feed; autore. La proposta suggerisce le parole significative del titolo (senza
       articoli, preposizioni e simili), la categoria e l'autore della notizia; si sceglie e si corregge prima di
-      confermare. Più parole in una regola valgono insieme (tutte presenti), come parole intere, senza distinguere
-      maiuscole e accenti;
+      confermare. Più parole in una regola devono esserci **tutte**, come **parole intere** («calcio» non trova
+      «calciomercato»), senza distinguere maiuscole e accenti (decisioni dell'utente, 2026-12-06). Non si propongono
+      le parole vuote dell'italiano (articoli, preposizioni anche articolate, congiunzioni, pronomi, ausiliari);
+      l'elenco sta nel codice e si può sempre scrivere a mano una parola non proposta;
     - **ambito**, scelto ogni volta: solo questo feed (predefinito), questa cartella, tutti i feed. Categoria e autore
       valgono sempre solo nel feed della notizia;
     - una regola nuova nasconde subito anche le **non lette già arrivate** che la soddisfano, e il toast dice quante;
@@ -182,14 +184,12 @@ tiene lo stato letto/non letto e il numero dei non letti nel badge.
 5. Lettura: elenchi, viewer, letto/non letto, conteggi (flusso 8).
 6. Articolo completo in modalità lettura (flusso 5).
 7. Stella e pulizia (flusso 10).
-8. Notizie nascoste e regole (req. 13, flussi 12-16) — proposta: subito dopo la lettura e la stella, perché serve il
+8. Notizie nascoste e regole (req. 13, flussi 12-16): subito dopo la lettura e la stella, perché serve il
    tasto sulla notizia, e prima dell'offline e delle notifiche, così quelle tengono già conto delle nascoste.
 9. Webapp installabile e lettura offline (flusso 9; anche *Nascondi* va nella coda delle azioni offline).
 10. Notifiche push e badge (flussi 6 e 7).
 11. Export OPML (flusso 11).
 
 ## 8. Domande aperte
-- Req. 13, da confermare con l'approvazione: parole intere (non parti di parola), elenco delle parole da non proporre,
-  regola «tutte le parole presenti» quando ce n'è più d'una.
 - Etichette o «da leggere dopo» oltre alla stella: per ora no.
 - Dominio di produzione.

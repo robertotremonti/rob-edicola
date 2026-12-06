@@ -1,0 +1,43 @@
+{
+  "name": "rob-edicola",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Lettore di feed RSS personale: server che raccoglie le notizie e webapp per iPhone e Mac.",
+  "engines": {
+    "node": "^22.18.0"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -p ${PORT:-3000}",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "db:migrate": "node --env-file-if-exists=.env scripts/migrate.ts",
+    "db:status": "node --env-file-if-exists=.env scripts/migrate.ts --status",
+    "db:test-env": "node --env-file-if-exists=.env scripts/test-env.ts",
+    "db:demo": "node --env-file-if-exists=.env scripts/demo-seed.ts",
+    "icons:copy": "node scripts/copy-icons.mjs"
+  },
+  "dependencies": {
+    "marked": "^18.4.0",
+    "next": "^16.5.0",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "@types/node": "^22.20.7",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.0",
+    "typescript": "~6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "type": "module"
+}

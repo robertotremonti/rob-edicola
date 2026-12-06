@@ -14,7 +14,17 @@ stato letto/non letto, la stella, il badge dei non letti e le notifiche push.
 - Backlog e passi per l'utente: [`docs/backlog.md`](docs/backlog.md).
 
 ## Comandi
-Ancora nessuno: si scrivono qui quando nasce lo scheletro dell'app (installazione, avvio, build, lint, test, un test solo).
+Node 22 (≥ 22.18) e PostgreSQL ≥ 16; `.env` da `.env.example` (database e chiave). Dettagli in `docs/guides/developer.it.md`.
+- Installare: `npm install` · avviare: `npm run dev` · build: `npm run build` · produzione: `npm start`
+- Lint: `npm run lint` · tipi: `npm run typecheck`
+- Test unitari e di integrazione: `npm test` (integrazione solo con `TEST_DATABASE_URL`, database `…_test`, svuotato)
+- Un test solo: `npx vitest run tests/unit/selection.test.ts` oppure `npx vitest run -t "nome del test"`
+- End-to-end: `npm run test:e2e` (database `E2E_DATABASE_URL`, di base `rob_edicola_testenv`, ricaricato);
+  un file: `npx playwright test tests/e2e/shell.spec.ts`
+- Migrazioni: `npm run db:migrate` · stato: `npm run db:status` · nuova: file `migrations/NNNN_descrizione.sql`
+- Ambiente di test: `DATABASE_URL=…/rob_edicola_testenv npm run db:test-env` (docs/test-environment.md)
+- Demo: `DATABASE_URL=…/rob_edicola_demo npm run db:demo`, poi l'app con `DEMO_MODE=1` (docs/demo.md)
+- Icone: `npm run icons:copy` (copia dal vademecum solo quelle elencate in `scripts/copy-icons.mjs`)
 
 ## Trappole
 - Gli indirizzi di alcuni feed contengono **token personali**: sono segreti (VADEMECUM §4). Mai nel repo, nei log,
@@ -22,6 +32,14 @@ Ancora nessuno: si scrivono qui quando nasce lo scheletro dell'app (installazion
 - Ogni richiesta verso siti esterni (feed, articoli, immagini) segue VADEMECUM §4 «Link esterni letti dall'app».
 - Il controllo dei feed è un lavoro in background: con un deploy il processo si riavvia, quindi presa atomica e
   battito nel database (VADEMECUM §2).
+- Le migrazioni già applicate non si modificano (il checksum lo blocca): per cambiare si aggiunge un file. In
+  produzione le applica il job PRE_DEPLOY della spec. Ogni cambio di struttura aggiorna `docs/analysis.md` §6.
+- Gli script in `scripts/` sono TypeScript eseguito da Node senza compilazione: import interni con estensione `.ts`,
+  niente alias `@/`, solo sintassi cancellabile (niente `enum`, niente proprietà nei parametri del costruttore).
+- Gli script di demo e ambiente di test cancellano i dati: lavorano solo su database `…_demo` / `…_testenv`.
+- `.do/app.yaml` serve per creare l'app: per modificarla si parte dalla spec live (contiene i segreti cifrati).
+- Interfaccia: solo token di `src/app/styles/tokens.css` (`light-dark()`), mai colori, durate o attributi `title` a mano;
+  icone solo dal file generato, font solo quelli in `src/app/fonts/`.
 
 ## Decisioni (2026-12-05, con l'utente)
 - Server e webapp nostri, non FreshRSS/Miniflux.
@@ -34,3 +52,7 @@ Ancora nessuno: si scrivono qui quando nasce lo scheletro dell'app (installazion
 - Lettura offline delle non lette, senza immagini.
 - Accesso con passkey (Face ID / Touch ID).
 - Notifiche push per i feed scelti più riepilogo a orari fissi; aggiornano il badge.
+
+## Decisioni prese nello sviluppo (da confermare con l'utente)
+- 2026-12-05, scheletro: interfaccia in italiano (prodotto per un solo utente in Italia, VADEMECUM §6); nel codice e
+  nel database nomi in inglese.

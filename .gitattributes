@@ -1,0 +1,2 @@
+# migrazioni sempre con fine riga LF: il checksum è calcolato sul testo
+migrations/*.sql text eol=lf

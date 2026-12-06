@@ -1,0 +1,135 @@
+/*
+ * Token dell'interfaccia (ui.md §2, §3, §8). Ogni colore è scritto una volta con light-dark(): il tema lo sceglie
+ * color-scheme, impostato da data-theme su <html> (Chiaro, Scuro, Automatico che segue il sistema).
+ * Nei componenti non si scrivono colori, raggi, durate o curve a mano: solo questi token.
+ */
+:root {
+  color-scheme: light dark;
+
+  /* marchio arancio dei feed RSS (scelto dall'utente il 2026-12-05, docs/analysis.md requisito 12): testo bianco
+     sopra nel tema chiaro, testo scuro sopra nel tema scuro; contrasti in docs/guides/developer.it.md */
+  --brand: light-dark(#c2410c, #ff8a3d);
+  --brand-hover: light-dark(#9a3412, #ffa15e);
+  --on-brand: light-dark(#ffffff, #18181b);
+  --brand-tint: light-dark(#fde9de, #3b2820);
+  /* riga da 4 px sotto la barra nera, uguale nei due temi */
+  --brand-line: #f76707;
+
+  /* selezionato: un token suo, in tinta con il marchio (ui.md §2) */
+  --selected-bg: light-dark(#fbe3d6, #43291d);
+  --selected-text: light-dark(#7c2d12, #ffd9c4);
+  --selected-line: var(--brand);
+
+  /* superfici su grigi neutri; il tema scuro non è mai nero */
+  --bg: light-dark(#f4f4f6, #1f2023);
+  --surface: light-dark(#ffffff, #26272b);
+  --surface-2: light-dark(#f0f0f3, #2c2d31);
+  --raised: light-dark(#ffffff, #313237);
+  --border: light-dark(#dcdce1, #3c3d42);
+  --border-strong: light-dark(#c3c3ca, #55565c);
+  --text: light-dark(#1c1c1e, #ececef);
+  --text-2: light-dark(#5a5a63, #a9a9b2);
+  --text-3: light-dark(#6e6e77, #8f8f98);
+  --skeleton: light-dark(#e6e6ea, #34353a);
+  --overlay: light-dark(rgb(20 20 22 / 0.45), rgb(0 0 0 / 0.55));
+  --shadow-color: light-dark(rgb(20 20 30 / 0.12), rgb(0 0 0 / 0.45));
+
+  /* barra in alto nera nei due temi, con i suoi veli */
+  --bar-bg: light-dark(#1c1c1e, #141416);
+  --bar-text: #ffffff;
+  --bar-text-2: #c9c9cf;
+  --bar-hover: #2a2a2d;
+  --bar-current: #3a3a3e;
+
+  /* informazione, successo, avviso, errore, neutro */
+  --info-bg: light-dark(#e7f0fc, #1d2b3f);
+  --info-text: light-dark(#174a8b, #b5d2fb);
+  --info-border: light-dark(#b8d0f3, #2f4a70);
+  --success-bg: light-dark(#e3f5e8, #1c3324);
+  --success-text: light-dark(#17602f, #a6e4b8);
+  --warning-bg: light-dark(#fdf1da, #3a2f17);
+  --warning-text: light-dark(#7a4a00, #f5d38f);
+  --warning-border: light-dark(#f1d28f, #64501f);
+  --danger: light-dark(#c62828, #f07070);
+  --danger-bg: light-dark(#fdeaea, #3d2122);
+  --danger-text: light-dark(#9b1c1c, #f6b3b3);
+  --neutral-badge-bg: light-dark(#e8e8ec, #393a3f);
+  --neutral-badge-text: light-dark(#3d3d44, #d4d4da);
+
+  /* giallo del logo: solo il punto delle novità (ui.md §1) */
+  --news-dot: #f1a81d;
+
+  /* caratteri (Arimo per testi e controlli, Archivo stretto per titoli e numeri) */
+  --font-text: var(--font-arimo), 'Arimo', system-ui, sans-serif;
+  --font-display: var(--font-archivo), 'Archivo', var(--font-text);
+  --text-xs: 0.75rem;
+  --text-s: 0.8125rem;
+  --text-m: 0.9375rem;
+  --text-l: 1.0625rem;
+  --title-s: 1.125rem;
+  --title-m: 1.5rem;
+  --title-l: 1.875rem;
+
+  /* spazi */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+
+  /* misure */
+  --control-h: 38px;
+  --control-h-compact: 30px;
+  --bar-h: 52px;
+  --line: 4px;
+  --sidebar-w: 288px;
+  --content-max: 1200px;
+  --reading-max: 70ch;
+
+  /* angoli: tondi dove il browser non disegna lo squircle (ui.md §1, Omnidea +) */
+  --radius-s: 6px;
+  --radius-m: 8px;
+  --radius-l: 12px;
+  --radius-pill: 999px;
+
+  /* movimento (ui.md §8) */
+  --motion-fast: 120ms;
+  --motion-base: 200ms;
+  --motion-slow: 300ms;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+
+  --shadow-raised: 0 8px 24px var(--shadow-color), 0 1px 3px var(--shadow-color);
+  --shadow-sticky: 0 2px 6px var(--shadow-color);
+}
+
+@supports (corner-shape: squircle) {
+  :root {
+    --radius-s: 10px;
+    --radius-m: 16px;
+    --radius-l: 28px;
+  }
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* «Riduci le animazioni»: dalle preferenze dell'app o, se segue il sistema, da prefers-reduced-motion. Le attese
+   (rotellina, skeleton, barre) non usano questi token e restano vive. */
+html[data-motion='reduce'] {
+  --motion-fast: 0ms;
+  --motion-base: 0ms;
+  --motion-slow: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion='system'] {
+    --motion-fast: 0ms;
+    --motion-base: 0ms;
+    --motion-slow: 0ms;
+  }
+}

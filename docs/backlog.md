@@ -28,14 +28,6 @@
 - [ ] 9. Notifiche push e badge.
 - [ ] 10. Export OPML.
 
-## Richieste nuove, da analizzare (VADEMECUM §3.1, §3.4)
-- [ ] **Notizie nascoste e gusti** (chiesta dall'utente il 2026-12-06): un tasto per nascondere una notizia che non
-      interessa; l'app impara i gusti e non propone più notizie simili; una sezione con le regole salvate, che si
-      possono cancellare, e il numero di notizie nascoste da ognuna. Analisi in corso con l'utente (come «impara»,
-      cosa conta come notizia simile, dove si vedono le nascoste); poi oggetti, relazioni e flussi in
-      `docs/analysis.md` da approvare, e la posizione nell'ordine di sviluppo (§7). Si comincia dopo la chiusura del
-      passo 1.
-
 ## Rimandati a un passo successivo (con il motivo)
 - Preferenze (tema, animazioni) salvate nell'account e non solo nel browser (ui.md §2, §8): servono l'accesso → passo 2.
 - Voci *Novità* (dal changelog) ed *Esci* nel menu del profilo, pagina di accesso con il link alla guida (ui.md §1,
